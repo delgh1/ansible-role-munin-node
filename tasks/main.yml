@@ -6,9 +6,9 @@
   yum: name=munin-node state=present enablerepo=epel
   when: ansible_os_family == 'RedHat'
 
-- name: Ensure munin-node is installed (Debian).
+- name: Ensure munin-node is installed (Debian and GNU Hurd).
   apt: name=munin-node state=present
-  when: ansible_os_family == 'Debian'
+  when: ansible_os_family in ['Debian', 'GNU']
 
 - name: Ensure munin-node is installed (OpenBSD).
   openbsd_pkg: name=munin-node state=present
