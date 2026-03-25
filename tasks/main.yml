@@ -18,9 +18,9 @@
   pacman: name=munin-node state=present
   when: ansible_os_family == 'Archlinux'
 
-- name: Ensure munin-node is installed (FreeBSD).
+- name: Ensure munin-node is installed (FreeBSD and DragonflyBSD).
   community.general.pkgng: name=munin-node state=present ignore_osver=true
-  when: ansible_os_family == 'FreeBSD'
+  when: ansible_os_family in ['FreeBSD','DragonFly']
 
 - name: Ensure munin-node is installed (Alpine).
   community.general.apk: name=munin-node state=present
