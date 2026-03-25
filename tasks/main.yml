@@ -26,6 +26,17 @@
   community.general.apk: name=munin-node state=present
   when: ansible_os_family == 'Alpine'
 
+- name: Ensure munin-node is installed (NetBSD).
+  community.general.pkgin: name=munin-node state=present
+  when: ansible_os_family == 'NetBSD'
+
+- name: Install initscript for munin-node (NetBSD).
+  file:
+    src: /usr/pkg/share/examples/rc.d/munin-node
+    path: /etc/rc.d/munin-node
+    state: link
+  when: ansible_os_family == 'NetBSD'
+
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
