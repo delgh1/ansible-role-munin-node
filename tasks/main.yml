@@ -37,6 +37,10 @@
     state: link
   when: ansible_os_family == 'NetBSD'
 
+- name: Ensure munin-node is installed (Suse).
+  community.general.zypper: name=munin-node state=present
+  when: ansible_os_family == 'Suse'
+
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
