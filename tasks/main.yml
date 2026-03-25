@@ -44,7 +44,7 @@
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
-    dest: /etc/munin/munin-node.conf
+    dest: "{{ munin_etc_path }}/munin-node.conf"
     owner: "{{ munin_node_user }}"
     group: "{{ munin_node_group }}"
     mode: 0644
@@ -53,7 +53,7 @@
 - name: Generate plugin configuration.
   template:
     src: plugin-conf.j2
-    dest: /etc/munin/plugin-conf.d/ansible.conf
+    dest: "{{ munin_etc_path }}/plugin-conf.d/ansible.conf"
     owner: "{{ munin_node_user }}"
     group: "{{ munin_node_group }}"
     mode: 0644
