@@ -28,6 +28,9 @@ galaxy_info:
     - name: FreeBSD
       versions:
         - all
+    - name: Alpine
+      versions:
+        - all
   galaxy_tags:
     - monitoring
     - system

@@ -22,6 +22,10 @@
   community.general.pkgng: name=munin-node state=present ignore_osver=true
   when: ansible_os_family == 'FreeBSD'
 
+- name: Ensure munin-node is installed (Alpine).
+  community.general.apk: name=munin-node state=present
+  when: ansible_os_family == 'Alpine'
+
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
