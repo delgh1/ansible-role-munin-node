@@ -18,6 +18,10 @@
   pacman: name=munin-node state=present
   when: ansible_os_family == 'Archlinux'
 
+- name: Ensure munin-node is installed (FreeBSD).
+  community.general.pkgng: name=munin-node state=present ignore_osver=true
+  when: ansible_os_family == 'FreeBSD'
+
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
